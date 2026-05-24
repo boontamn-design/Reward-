@@ -1,0 +1,269 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@400;500;600;700&display=swap");
+
+@layer base {
+  :root {
+    /* Art Deco Gold & Black Theme */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+    --muted: 45 7% 89%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 45 100% 50%;
+    --accent-foreground: 0 0% 8%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 45 20% 88%;
+    --input: 0 0% 100%;
+    --ring: 45 100% 50%;
+    --radius: 0.5rem;
+    
+    /* Art Deco specific */
+    --gold-primary: 45 100% 50%;
+    --gold-dark: 45 100% 35%;
+    --gold-light: 45 100% 65%;
+    --black-primary: 0 0% 8%;
+    --black-secondary: 0 0% 15%;
+    --cream: 45 30% 96%;
+    --cream-dark: 45 20% 90%;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 98%;
+    --muted: 0 0% 25%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 45 100% 50%;
+    --accent-foreground: 0 0% 8%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 8%;
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 45 100% 50%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Montserrat", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    @apply text-4xl;
+  }
+
+  h2 {
+    @apply text-3xl;
+  }
+
+  h3 {
+    @apply text-2xl;
+  }
+
+  .container {
+    @apply max-w-7xl mx-auto px-4;
+  }
+
+  .flex {
+    @apply min-w-0 min-h-0;
+  }
+
+  /* Art Deco Luxury Card */
+  .luxury-card {
+    @apply relative overflow-hidden rounded-lg border border-yellow-500/30 bg-gradient-to-br from-yellow-50/50 to-white;
+    background-image: linear-gradient(135deg, rgba(217, 119, 6, 0.05) 0%, rgba(217, 119, 6, 0.02) 100%);
+    box-shadow: 0 8px 32px rgba(217, 119, 6, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  .luxury-card::before {
+    content: "";
+    @apply absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300;
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.1) 0%, transparent 100%);
+  }
+
+  .dark .luxury-card {
+    @apply bg-gradient-to-br from-yellow-900/20 to-slate-900;
+    background-image: linear-gradient(135deg, rgba(217, 119, 6, 0.15) 0%, rgba(217, 119, 6, 0.05) 100%);
+    box-shadow: 0 8px 32px rgba(217, 119, 6, 0.2), inset 0 1px 0 rgba(217, 119, 6, 0.1);
+  }
+
+  /* Art Deco Gradient Background */
+  .art-deco-bg {
+    background: linear-gradient(135deg, #f5f1e8 0%, #e8dcc8 50%, #f5f1e8 100%);
+  }
+
+  .dark .art-deco-bg {
+    background: linear-gradient(135deg, #1a1410 0%, #2d2620 50%, #1a1410 100%);
+  }
+
+  /* Gold Accent Border */
+  .gold-border {
+    @apply border-yellow-500/40;
+  }
+
+  .gold-border-strong {
+    @apply border-yellow-500;
+  }
+
+  /* Art Deco Divider */
+  .art-deco-divider {
+    @apply relative h-1 bg-gradient-to-r from-transparent via-yellow-500 to-transparent;
+  }
+
+  /* Progress Bar Art Deco Style */
+  .progress-art-deco {
+    @apply relative h-3 bg-yellow-100/30 rounded-full overflow-hidden border border-yellow-500/20;
+  }
+
+  .progress-art-deco::after {
+    content: "";
+    @apply absolute inset-0 bg-gradient-to-r from-yellow-400 to-yellow-600 rounded-full transition-all duration-500;
+    width: var(--value, 0%);
+    box-shadow: 0 0 20px rgba(217, 119, 6, 0.4);
+  }
+
+  .dark .progress-art-deco {
+    @apply bg-yellow-900/20 border-yellow-600/30;
+  }
+
+  /* Tier Badge */
+  .tier-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm;
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.1) 0%, rgba(217, 119, 6, 0.05) 100%);
+    border: 1px solid rgba(217, 119, 6, 0.3);
+  }
+
+  .tier-badge.gold {
+    @apply text-yellow-700;
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.15) 0%, rgba(217, 119, 6, 0.08) 100%);
+    border-color: rgba(217, 119, 6, 0.4);
+  }
+
+  .tier-badge.silver {
+    @apply text-slate-600;
+    background: linear-gradient(135deg, rgba(100, 116, 139, 0.1) 0%, rgba(100, 116, 139, 0.05) 100%);
+    border-color: rgba(100, 116, 139, 0.3);
+  }
+
+  .tier-badge.bronze {
+    @apply text-amber-700;
+    background: linear-gradient(135deg, rgba(180, 83, 9, 0.1) 0%, rgba(180, 83, 9, 0.05) 100%);
+    border-color: rgba(180, 83, 9, 0.3);
+  }
+
+  .dark .tier-badge {
+    @apply text-yellow-400;
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.2) 0%, rgba(217, 119, 6, 0.1) 100%);
+    border-color: rgba(217, 119, 6, 0.5);
+  }
+
+  /* Button Styles */
+  button {
+    @apply transition-all duration-200;
+  }
+
+  button:active {
+    @apply scale-95;
+  }
+
+  .btn-gold {
+    @apply bg-gradient-to-b from-yellow-400 to-yellow-600 text-black font-semibold hover:from-yellow-300 hover:to-yellow-500 active:scale-95;
+    box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3);
+  }
+
+  .btn-gold:hover {
+    box-shadow: 0 6px 20px rgba(217, 119, 6, 0.4);
+  }
+
+  .btn-black {
+    @apply bg-black text-yellow-400 font-semibold hover:bg-slate-900 active:scale-95;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  /* On-screen Keypad */
+  .keypad-button {
+    @apply w-16 h-16 rounded-lg font-bold text-lg transition-all duration-150;
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.1) 0%, rgba(217, 119, 6, 0.05) 100%);
+    border: 2px solid rgba(217, 119, 6, 0.3);
+    color: hsl(var(--foreground));
+  }
+
+  .keypad-button:hover {
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.2) 0%, rgba(217, 119, 6, 0.1) 100%);
+    border-color: rgba(217, 119, 6, 0.5);
+    transform: scale(1.05);
+  }
+
+  .keypad-button:active {
+    transform: scale(0.95);
+  }
+
+  .keypad-button.delete {
+    @apply bg-red-100 border-red-300 text-red-700;
+  }
+
+  .keypad-button.delete:hover {
+    @apply bg-red-200 border-red-400;
+  }
+
+  .dark .keypad-button {
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.2) 0%, rgba(217, 119, 6, 0.1) 100%);
+    border-color: rgba(217, 119, 6, 0.5);
+  }
+
+  .dark .keypad-button:hover {
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.3) 0%, rgba(217, 119, 6, 0.2) 100%);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-yellow-500 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-yellow-600;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-gradient-to-r from-yellow-600 to-yellow-400 bg-clip-text text-transparent;
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-md bg-white/10 border border-white/20 rounded-lg;
+  }
+
+  .dark .glass-effect {
+    @apply bg-black/20 border-white/10;
+  }
+}
